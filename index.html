@@ -474,7 +474,8 @@ var enemies=[],corpses=[],clones=[],walls=[],tracers=[],booms=[],particles=[],gr
 var raycaster=new THREE.Raycaster();raycaster.far=140;
 var game={char:null,hp:0,maxHp:0,wave:0,score:0,kills:0,killNeed:20,lives:3,
  spawnTimer:0,betweenTimer:0,fireTimer:0,reloadTimer:0,reloadTotal:1,
- dashCd:0,dashTimer:0,ultCd:0,glowCd:0,nadeCd:0,cloneCd:0,medCd:0,squadCd:0,
+ dashCd:0,dashTimer:0,ultCd:0,ult2Cd:0,glowCd:0,nadeCd:0,cloneCd:0,medCd:0,squadCd:0,
+ jumps:0,jumpPrev:false,
  kick:0,shake:0,invuln:0,weapon:'pistol',ammo:{},scoped:false};
 var player={pos:new THREE.Vector3(0,1.7,0),yaw:0,pitch:0,vy:0,feetY:0,speed:5.6};
 
