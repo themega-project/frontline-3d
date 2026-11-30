@@ -754,13 +754,14 @@ function buildSoldier(){
   bx(0.09,0.22,0.12,SM.gun,0.26,1.4,-0.42,g);
   return {g:g,legs:[lL,lR],arms:[aL,aR]};
 }
-function spawnClones(n){
+function spawnClones(n,permanent,hpEach){
   for(var i=0;i<clones.length;i++) scene.remove(clones[i].g);
   clones.length=0;
   for(var k=0;k<n;k++){
     var s=buildSoldier();scene.add(s.g);
     var ang=(k/n)*Math.PI*2;
-    var c={g:s.g,legs:s.legs,arms:s.arms,life:20,cd:0,ultCd:1+Math.random()*3,
+    var chp=hpEach||150;
+    var c={g:s.g,legs:s.legs,arms:s.arms,life:permanent?99999:20,permanent:!!permanent,cd:0,ultCd:1+Math.random()*3,
       glowCd:4+Math.random()*4,phase:Math.random()*6,feetY:0,vy:0,hp:150,maxHp:150,
       offset:new THREE.Vector3(Math.cos(ang)*(1.8+k*0.5),0,Math.sin(ang)*(1.8+k*0.5)),dead:false};
     c.g.position.set(player.pos.x+c.offset.x,0,player.pos.z+c.offset.z);
